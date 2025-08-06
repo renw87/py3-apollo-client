@@ -9,8 +9,8 @@ py3-apollo-client - Python3 Client for Ctrip's Apollo
 ## 链接
 -----
 
-- [GitHub](https://github.com/ztj1993/py-apollo-client)
-- [PyPI](https://pypi.org/project/py-apollo-client)
+- [GitHub](https://github.com/renw87/py3-apollo-client)
+- [PyPI](https://pypi.org/project/py3-apollo-client)
 
 ## 依赖
 -----
