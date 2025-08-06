@@ -1,6 +1,6 @@
 [project]
 name = "py3-apollo-client"
-version = "1.0.0"
+version = "1.0.1"
 description = "apollo-client-python - Python3 Client for Ctrip's Apollo"
 readme = "README.md"
 requires-python = ">=3.6.0"
