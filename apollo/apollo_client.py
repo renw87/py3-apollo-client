@@ -56,7 +56,7 @@ class ApolloClient(object):
         self.change_listener = change_listener
         self._notification_map = notification_map or {'application': -1}
         self.pull_timeout = 75
-        self.cycle_time = 2
+        self.cycle_time = 6
         self.stopping = False
         self.last_release_key = None
         self._cache = {}
@@ -135,15 +135,16 @@ class ApolloClient(object):
         return base64.b64encode(hmac_code).decode()
 
     @staticmethod
-    def _handle_resp_body(data):
+    def _handle_resp_body(data, namespace='application'):
         data = data.get(CONFIGURATIONS)
         if data is None:
             logger.error(f"'{CONFIGURATIONS}' key not found in data.")
             return data
 
-        content = data.get(CONTENT)
-        if content is not None:
-            data_bytes = content.encode('utf-8')
+        if namespace.endswith(".yaml") or namespace.endswith(".yml"):
+            content = data.get(CONTENT)
+            if content is not None:
+                data_bytes = content.encode('utf-8')
             try:
                 return yaml.load(io.BytesIO(data_bytes), Loader=yaml.SafeLoader)
             except yaml.YAMLError as e:
@@ -206,7 +207,7 @@ class ApolloClient(object):
             code, body = self._http_request(url, timeout=5, headers=self._sign_headers(url))
             if code == 200:
                 data = json.loads(body)
-                data = self._handle_resp_body(data)
+                data = self._handle_resp_body(data, namespace)
                 return {CONFIGURATIONS: data}
             else:
                 logger.warning(f'Failed to fetch configuration. Status code: {code}')
@@ -403,7 +404,7 @@ class ApolloClient(object):
                 self.last_release_key = data["releaseKey"]
                 data = self._handle_resp_body(data)
                 logger.info("_do_heartBeat")
-                self._update_cache_and_file(data, namespace)
+                self._update_cache_and_file({CONFIGURATIONS: data}, namespace)
             else:
                 return None
         except Exception as e:
