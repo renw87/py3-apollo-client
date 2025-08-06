@@ -29,7 +29,7 @@ pip install py3-apollo-client
 
 导入包
 ```
-from apollo_python import ApolloClient
+from apollo import ApolloClient
 ```
 
 ```
@@ -102,11 +102,14 @@ notification_map = {
 ## 本地打包 wheel 
 
 ```
-python3 -m pip install --user --upgrade setuptools wheel
-python3 setup.py sdist bdist_wheel  
+# install uv
+pip install uv
+
+# build
+uv build
 
 # upload
-twine upload dist/*
+uv publish --token <TOKEN>
 
 ```
 
