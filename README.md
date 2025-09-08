@@ -29,7 +29,7 @@ pip install py3-apollo-client
 
 导入包
 ```
-from apollo import ApolloClient
+from py3_apollo import ApolloClient
 ```
 
 ```
